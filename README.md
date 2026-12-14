@@ -1,3 +1,3 @@
-# Chapel Road: privacy policy and terms of use
+# Chapel Road website
 
-The public copies of the privacy policy and terms of use shown inside the Chapel Road game.
+The public website for the Chapel Road game at https://chapelroad.app: the front page, the help page, and the privacy policy and terms of use shown inside the game.
