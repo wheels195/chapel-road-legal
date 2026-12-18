@@ -4,7 +4,7 @@
 <meta name="description" content="Bring the chapel back. Chapel Road is a cozy Christian merge game, coming soon to the App Store and Google Play. Save your spot and we'll tell you when it opens.">
 <meta property="og:title" content="Chapel Road: a cozy Christian merge game"><meta property="og:description" content="Bring the chapel back. Coming soon to the App Store and Google Play."><meta property="og:image" content="https://chapelroad.app/share.jpg"><meta property="og:url" content="https://chapelroad.app/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1F63D6"><link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" as="image" href="img/start-phone.webp" media="(max-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/start-computer.webp" media="(min-aspect-ratio:1001/1000)"><link rel="preload" as="font" type="font/ttf" href="img/Nunito_800ExtraBold.ttf" crossorigin>
+<link rel="preload" as="image" href="img/hero-phone.webp" media="(max-aspect-ratio:1/1)"><link rel="preload" as="image" href="img/hero-computer.webp" media="(min-aspect-ratio:1001/1000)"><link rel="preload" as="font" type="font/ttf" href="img/Nunito_800ExtraBold.ttf" crossorigin>
 <style>
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(img/Nunito_800ExtraBold.ttf) format("truetype")}
 :root{--navy:#123b91;--deep:#0c2c70;--gold:#FFD23F;--wood:#4a2508}
@@ -19,72 +19,57 @@ a{color:inherit;text-underline-offset:.18em}
 /* white lettering with a painted navy edge */
 .lit{--edge:var(--navy);color:#fff;text-shadow:0.125em 0.000em 0 var(--edge),0.119em 0.039em 0 var(--edge),0.101em 0.073em 0 var(--edge),0.073em 0.101em 0 var(--edge),0.039em 0.119em 0 var(--edge),0.000em 0.125em 0 var(--edge),-0.039em 0.119em 0 var(--edge),-0.073em 0.101em 0 var(--edge),-0.101em 0.073em 0 var(--edge),-0.119em 0.039em 0 var(--edge),-0.125em 0.000em 0 var(--edge),-0.119em -0.039em 0 var(--edge),-0.101em -0.073em 0 var(--edge),-0.073em -0.101em 0 var(--edge),-0.039em -0.119em 0 var(--edge),0em -0.125em 0 var(--edge),0.039em -0.119em 0 var(--edge),0.073em -0.101em 0 var(--edge),0.101em -0.073em 0 var(--edge),0.119em -0.039em 0 var(--edge),0 .18em 0 var(--deep)}
 
-/* the opening */
-.open{position:relative;height:100svh;min-height:440px;overflow:hidden;background:#2f74e0;--u:min(100vw/1920,100svh/1080);--s:max(var(--u),.74px)}
-.film,.film>*{position:absolute;inset:0;width:100%;height:100%}
-.film>*{object-fit:cover;object-position:50% 100%}
-.film .loop{visibility:hidden}.film.round .loop{visibility:visible}.film.round .first{visibility:hidden}
-.name{position:absolute;left:calc(50% - 640*var(--u));top:calc(20*var(--u));width:calc(470*var(--u));text-align:center}
+/* the opening: one painted scene, the words sit on the snow under the characters */
+.open{position:relative;overflow:hidden;background:var(--snow)}
+.hero{position:relative;overflow:hidden;height:calc(var(--ih) - var(--cut))}
+.hero img{position:absolute;left:0;bottom:0;width:100%;height:auto}
+.name{position:absolute;left:50%;top:0;translate:-50%;padding-top:6px;text-align:center;z-index:1}
 .name img{width:100%;height:auto}
-.name p{position:absolute;top:100%;left:50%;translate:-50%;white-space:nowrap;font-size:max(15px,32*var(--u));line-height:1.4}
-.big{position:absolute;right:calc(50% - 790*var(--u));top:calc(60*var(--u));width:calc(640*var(--u));text-align:center}
-h1{font-size:calc(100*var(--u));line-height:1;white-space:nowrap}
-h1.lit{text-shadow:0.100em 0.000em 0 var(--edge),0.098em 0.020em 0 var(--edge),0.092em 0.038em 0 var(--edge),0.083em 0.056em 0 var(--edge),0.071em 0.071em 0 var(--edge),0.056em 0.083em 0 var(--edge),0.038em 0.092em 0 var(--edge),0.020em 0.098em 0 var(--edge),0.000em 0.100em 0 var(--edge),-0.020em 0.098em 0 var(--edge),-0.038em 0.092em 0 var(--edge),-0.056em 0.083em 0 var(--edge),-0.071em 0.071em 0 var(--edge),-0.083em 0.056em 0 var(--edge),-0.092em 0.038em 0 var(--edge),-0.098em 0.020em 0 var(--edge),-0.100em 0.000em 0 var(--edge),-0.098em -0.020em 0 var(--edge),-0.092em -0.038em 0 var(--edge),-0.083em -0.056em 0 var(--edge),-0.071em -0.071em 0 var(--edge),-0.056em -0.083em 0 var(--edge),-0.038em -0.092em 0 var(--edge),-0.020em -0.098em 0 var(--edge),0em -0.100em 0 var(--edge),0.020em -0.098em 0 var(--edge),0.038em -0.092em 0 var(--edge),0.056em -0.083em 0 var(--edge),0.071em -0.071em 0 var(--edge),0.083em -0.056em 0 var(--edge),0.092em -0.038em 0 var(--edge),0.098em -0.020em 0 var(--edge),0.055em 0.000em 0 var(--edge),0.051em 0.021em 0 var(--edge),0.039em 0.039em 0 var(--edge),0.021em 0.051em 0 var(--edge),0.000em 0.055em 0 var(--edge),-0.021em 0.051em 0 var(--edge),-0.039em 0.039em 0 var(--edge),-0.051em 0.021em 0 var(--edge),-0.055em 0.000em 0 var(--edge),-0.051em -0.021em 0 var(--edge),-0.039em -0.039em 0 var(--edge),-0.021em -0.051em 0 var(--edge),0em -0.055em 0 var(--edge),0.021em -0.051em 0 var(--edge),0.039em -0.039em 0 var(--edge),0.051em -0.021em 0 var(--edge);filter:drop-shadow(0 .06em 0 var(--deep))}
-h1 span{display:block}h1 span+span{color:var(--gold)}
-.stores{text-align:center;font-size:max(15px,25*var(--u));line-height:1.4}
-.big .stores{margin-top:calc(18*var(--u))}
-.stores div{display:flex;justify-content:center;align-items:center;gap:calc(var(--b)*.2);margin-top:4px;--b:max(34px,56*var(--u))}
-.stores .ap{height:var(--b);width:auto}.stores .gp{height:calc(var(--b)*1.49);width:auto;margin:calc(var(--b)*-.245)}
-.low .stores{display:none}
-.how{font-size:max(15px,25*var(--u));line-height:1.35;margin-top:calc(20*var(--u))}
-.why{font-size:1rem;line-height:1.2;text-align:center;white-space:nowrap}.sign .lit{--edge:#5a2a08;--deep:#5a2a08}
-.low{position:absolute;left:50%;bottom:6px;translate:-50%;width:calc(600*var(--s))}
-.sign{position:relative;z-index:2;aspect-ratio:1385/960;background:url(img/sign.webp) center/100% 100%;animation:rise .75s .15s both}
-@keyframes rise{0%{transform:translateY(120%);animation-timing-function:cubic-bezier(.2,.75,.35,1)}72%{transform:translateY(-4%);animation-timing-function:ease-in-out}100%{transform:none}}
-.sign form,.sign .yes{position:absolute;left:20%;right:20%;top:36.5%;bottom:23%;display:flex;flex-direction:column;justify-content:center;gap:6px}
-input{width:100%;height:40px;border:2px solid #7a4310;border-radius:12px;background:#FFF6DE;box-shadow:inset 0 2px 4px rgba(90,42,8,.35);color:#4a2306;font:800 16px/1 Nunito,sans-serif;padding:0 .9em;appearance:none}
-input::placeholder{color:#9a6a3c;opacity:1}
-input:focus{outline:3px solid #F2C558;outline-offset:1px}
+.name p{position:absolute;left:50%;top:100%;translate:-50%;white-space:nowrap;line-height:1.25}
+.big{position:relative;margin-top:calc(var(--feet) - var(--ih) + 8px);padding:0 18px 26px;text-align:center}
+h1{color:var(--navy);line-height:1.08;white-space:nowrap}
+.how{color:var(--navy);margin:8px auto 0;max-width:22em;text-wrap:balance;line-height:1.38}
+.big .ask{display:block;width:min(21rem,100%);height:56px;margin:16px auto 0;font-size:1.25rem}
+.soon{color:var(--navy);margin-top:10px;font-size:15px}
+input{width:100%;height:50px;border:2px solid #c9a46a;border-radius:12px;background:#fff;color:#2a1a08;font:800 17px/1 Nunito,sans-serif;padding:0 .9em;appearance:none}
+input::placeholder{color:#8d7656;opacity:1}
+input:focus{outline:3px solid #1F63D6;outline-offset:1px}
 input[aria-invalid=true]{border-color:#b3382a}
-.go{width:100%;height:44px;border:0;background:url(img/btn-gold.webp) center/100% 100%;color:var(--wood);font:800 1.1875rem/1 Nunito,sans-serif;padding:0 0 3px;cursor:pointer;transition:transform .12s,filter .12s}
+.go{width:100%;height:52px;border:0;background:url(img/btn-gold.webp) center/100% 100%;color:var(--wood);font:800 1.1875rem/1 Nunito,sans-serif;padding:0 0 3px;cursor:pointer;transition:transform .12s,filter .12s}
 .go:hover{filter:brightness(1.06)}.go:active{transform:translateY(2px) scale(.985)}.go:disabled{filter:saturate(.5)}
-.err{position:absolute;top:calc(100% + 5px);left:50%;translate:-50%;width:max-content;max-width:min(88vw,330px);background:#FFF6DE;color:#8d1f12;border:2px solid #b3382a;border-radius:10px;padding:5px 12px;font-size:1rem;line-height:1.3;text-align:center;text-wrap:balance;z-index:2}
-.err:empty{display:none}
-.yes{text-align:center;color:#fff;outline:0;text-wrap:balance}.sign .yes{left:18%;right:18%;gap:3px}
-.yes b{display:block;font-size:1.25rem;line-height:1.15;white-space:nowrap}.yes span{display:block;font-size:.9375rem;line-height:1.3}
-
-.stop{position:absolute;right:14px;bottom:58px;width:44px;height:44px;border-radius:50%;border:3px solid #F2C558;background:#1d55c4;box-shadow:inset 0 3px 5px var(--deep);padding:0;cursor:pointer;display:grid;place-items:center}
-.stop svg{width:18px;height:18px;fill:#fff}.stop .p{display:none}.stop[aria-pressed=true] .p{display:block}.stop[aria-pressed=true] .q{display:none}
-
-@media (min-width:1000px){.yes b{font-size:1.625rem}.yes span{font-size:1.0625rem}}
-/* upright screens */
-/* wide, short windows: a smaller logo clears the fox */
-@media (min-aspect-ratio:19/10){.name{width:calc(350*var(--u));left:calc(50% - 575*var(--u))}.name p{font-size:max(14.5px,27*var(--u))}}
+.err{color:#9b2316;font-size:1rem;line-height:1.3;margin:-4px 0 0}.err:empty{display:none}
+/* the sign-up sheet: slides up on phones, a card on computers */
+.sheet{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:30rem;max-height:none;border:0;padding:30px 24px calc(24px + env(safe-area-inset-bottom));background:#FFF6DE;color:#173a86;border-radius:24px 24px 0 0;border-top:5px solid #F2C558;box-shadow:0 -10px 40px rgba(12,44,112,.35);text-align:center;transition:transform .32s cubic-bezier(.2,.8,.3,1),display .32s allow-discrete,overlay .32s allow-discrete;transform:translateY(100%)}
+.sheet[open]{transform:none}
+@starting-style{.sheet[open]{transform:translateY(100%)}}
+.sheet::backdrop{background:rgba(12,44,112,.5);transition:background .32s,display .32s allow-discrete,overlay .32s allow-discrete}
+@starting-style{.sheet[open]::backdrop{background:rgba(12,44,112,0)}}
+.sheet form,.sheet .yes{display:flex;flex-direction:column;gap:12px}
+.sheet h2{font-size:1.75rem;line-height:1.1;color:var(--navy)}
+.sub{font-size:1.0625rem;line-height:1.4;margin-top:-4px;text-wrap:balance}
+.fine{font-size:.9375rem;line-height:1.45;color:#4b5f8f;text-wrap:balance}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.x svg{width:16px;height:16px;stroke:#173a86;stroke-width:2.5;stroke-linecap:round}
+.x:hover{background:#f3e6c4}
+@media (min-width:700px) and (min-height:560px){.sheet{inset:0;margin:auto;height:fit-content;border-radius:24px;border:5px solid #F2C558;padding:36px 34px 30px;transform:translateY(24px);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.3,1),opacity .28s,display .28s allow-discrete,overlay .28s allow-discrete}.sheet[open]{transform:none;opacity:1}@starting-style{.sheet[open]{transform:translateY(24px);opacity:0}}}
+/* phones and tablets held upright: the tall picture */
 @media (max-aspect-ratio:1/1){
- .open{height:max(100svh,168vw);--u:min(100vw/1080,100svh/1800)}
- .film>*{object-position:50% 0}
- .name{position:relative;left:auto;top:auto;margin:0 auto;padding-top:calc(16*var(--u));width:calc(256*var(--u))}
- .name p{position:static;translate:none;margin:0 -50vw;font-size:max(15px,34*var(--u));line-height:1.35}
- .big{position:relative;right:auto;top:auto;width:auto;margin-top:calc(6*var(--u))}
- h1{font-size:calc(106*var(--u));line-height:.96}
- .how{margin-top:calc(16*var(--u));font-size:max(14.5px,34*var(--u));white-space:nowrap}.why{display:none}
- .big .stores{display:none}.low:has([aria-invalid=true]) .stores{visibility:hidden}.low .stores{display:block;position:relative;z-index:3;margin:-11% -12vw 0;font-size:15px}
- .low .stores div{margin-top:1px;--b:32px}
- .low{z-index:2;width:min(80vw,480px);bottom:9px}.sign form{gap:5px}input{height:40px}.go{height:44px}
- .stop{right:10px;bottom:auto;top:10px;width:40px;height:40px}
+ .open{--snow:#efe1ee;--ih:177.7vw;--feet:120.8vw;--cut:max(0px,calc(var(--feet) + 200px - 100svh))}
+ .name{width:min(33vw,170px)}.name p{font-size:max(15px,3.9vw)}
+ h1{font-size:min(7.7vw,2.6rem)}.how{font-size:max(15px,4vw)}
 }
-/* tablets held upright: logo and headline share the sky */
-@media (min-aspect-ratio:66/100) and (max-aspect-ratio:1/1) and (min-width:600px){
- .open{height:100svh;--u:calc(100vw/1080)}
- .film>*{object-position:50% 42%}
- .name{position:absolute;left:calc(100*var(--u));margin:0;width:calc(300*var(--u))}
- .name p{margin:0 -30%}
- .low{width:430px;bottom:16px}
- .big{position:absolute;right:calc(90*var(--u));top:calc(34*var(--u));width:calc(520*var(--u))}h1{font-size:calc(90*var(--u))}.how{white-space:normal;text-wrap:balance;line-height:1.25;font-size:calc(27*var(--u))}
+@media (max-aspect-ratio:1/1) and (min-width:600px){.open{--cut:max(0px,calc(var(--feet) + 230px - 100svh))}.how{font-size:1.25rem}.big .ask{height:60px}}
+/* computers and tablets held sideways: the wide picture */
+@media (min-aspect-ratio:1001/1000){
+ .open{--snow:#fbe9e4;--ih:56.25vw;--feet:46.7vw;--cut:max(0px,calc(var(--feet) + 175px + 3.5vw - 100svh))}
+ .name{left:4vw;translate:none;top:1.6vw;width:min(19vw,330px)}.name p{font-size:clamp(15px,1.25vw,22px)}
+ h1{font-size:clamp(2.4rem,3.3vw,3.75rem)}.how{max-width:none;font-size:clamp(1.0625rem,1.3vw,1.375rem)}
+ .big .ask{width:clamp(20rem,22vw,26rem);height:clamp(54px,5.5svh,64px);font-size:clamp(1.25rem,1.25vw,1.4375rem)}.soon{font-size:clamp(15px,.95vw,18px)}
 }
-
+.snow{margin-top:0!important}
 /* the snow runs on down the page */
 .snow{position:relative;z-index:1;margin-top:-34px;padding:46px 22px 0;text-align:center}
+@media (max-aspect-ratio:66/100),(max-aspect-ratio:1/1) and (max-width:599px){.snow{margin-top:0;padding-top:20px;background:#fff}.snow::before{-webkit-mask:linear-gradient(transparent,#000 90px);mask:linear-gradient(transparent,#000 90px)}}
 .snow::before{content:"";position:absolute;inset:0;z-index:-1;background:#dfe9ff url(img/snow.webp) center bottom/cover;-webkit-mask:linear-gradient(transparent,#000 30px);mask:linear-gradient(transparent,#000 30px)}
 .fine{font-size:1rem;line-height:1.45;max-width:26rem;margin:0 auto;text-wrap:balance}
 .play{max-width:70rem;margin:0 auto;padding:clamp(30px,5vw,60px) 0 clamp(40px,5vw,64px);display:grid;gap:26px;justify-items:center}
@@ -98,41 +83,28 @@ h2{font-size:clamp(1.9rem,8vw,3.5rem);line-height:1.05;color:var(--navy);text-wr
 footer{background:var(--navy);color:#fff;border-top:5px solid #F2C558;padding:26px 22px 34px;text-align:center;font-size:1rem}
 footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px}footer a{padding:8px 0}footer a:hover{color:var(--gold)}
 footer p{max-width:44rem;margin:12px auto 0;font-size:.9375rem;color:#d5e1ff;text-wrap:pretty}
-@media (prefers-reduced-motion:reduce){.sign{animation:none}.stop{display:none}}
+@media (prefers-reduced-motion:reduce){.stop{display:none}.sheet,.sheet::backdrop{transition:none}}
 </style></head><body>
 <main>
 <section class="open">
- <div class="film" id="film" aria-hidden="true"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/start-phone.webp"><img id="still" src="img/start-computer.webp" alt="" style="width:100%;height:100%;object-fit:inherit;object-position:inherit"></picture><video class="loop" muted loop playsinline preload="none"></video><video class="first" muted playsinline preload="auto"></video></div>
+ <div class="hero"><picture><source media="(max-aspect-ratio:1/1)" srcset="img/hero-phone.webp" width="941" height="1672"><img src="img/hero-computer.webp" width="1672" height="941" alt="Seven animal neighbors cheer in the snow in front of a glowing chapel at sunrise" fetchpriority="high"></picture></div>
  <div class="name"><img src="img/logo.webp" alt="Chapel Road" width="690" height="540"><p class="lit">A cozy Christian merge game</p></div>
- <div class="big"><h1 class="lit"><span>Bring the</span> <span>chapel back</span></h1><p class="how lit">Merge&nbsp;pieces. Help&nbsp;neighbors. Restore&nbsp;chapels.</p><div class="stores"><b class="lit">Coming soon to</b><div><img class="ap" src="img/apple.svg" alt="App Store"><img class="gp" src="img/google.png" alt="Google Play"></div></div></div>
- <button class="stop" id="stop" aria-pressed="false" aria-label="Pause the video"><svg class="q" viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg><svg class="p" viewBox="0 0 18 18"><path d="M4 1.5 16 9 4 16.500z"/></svg></button>
- <div class="low"><div class="sign"><form id="join" novalidate><p class="why lit">Hear first when we launch</p><label class="hide" for="em">Your email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Your email" required aria-describedby="er fine"><button class="go" type="submit">Save my spot</button><p class="err" id="er" role="alert"></p></form>
- <div class="yes" id="yes" tabindex="-1" hidden><b class="lit">You're on the list</b><span class="lit">We'll write when the doors open.</span></div></div>
- <div class="stores"><b class="lit">Be the first to know when we launch on</b><div><img class="ap" src="img/apple.svg" alt="App Store"><img class="gp" src="img/google.png" alt="Google Play"></div></div></div>
+ <div class="big"><h1><span>Bring the</span> <span>chapel back</span></h1><p class="how">Merge matching pieces to help your neighbors restore&nbsp;chapels.</p><button class="go ask" type="button" data-open>Notify me at launch</button><p class="soon">Coming soon to iOS and Android</p></div>
 </section>
 <section class="snow">
- <p class="fine" id="fine">We'll only email you game news and the release date. Unsubscribe any time. <a href="https://chapelroad.app/privacy/">Privacy policy</a></p>
- <div class="play"><div class="say"><h2>A whole road of chapels to bring back</h2><p>Put matching pieces together, fill your neighbors' orders, and spend the coins you earn on the next repair. Oak is there to pray with you along the way.</p></div>
- <div class="phone"><video id="game" muted loop playsinline preload="none" aria-label="Scenes from Chapel Road. Pieces are merged, a neighbor's order is filled, a chapel repair is finished, the player goes up in level and prays with Oak. Then the map opens along a road of chapels, and broken chapels are restored one after another."></video></div><button class="go again" id="again" type="button">Save my spot</button></div>
+ <div class="play"><h2>See how it works</h2>
+ <div class="phone"><video id="game" muted loop playsinline preload="none" aria-label="Scenes from Chapel Road. Pieces are merged, a neighbor's order is filled, a chapel repair is finished, the player goes up in level and prays with Oak. Then the map opens along a road of chapels, and broken chapels are restored one after another."></video></div><button class="go again" type="button" data-open>Notify me at launch</button></div>
 </section>
 </main>
-<footer><nav aria-label="More"><a href="https://chapelroad.app/support/">Help</a><a href="https://chapelroad.app/privacy/">Privacy policy</a><a href="https://chapelroad.app/terms/">Terms of use</a><a href="https://www.facebook.com/chapelroadgame">Facebook</a><a href="https://www.instagram.com/chapelroadgame">Instagram</a></nav><p>For players aged 13 and over. App Store is a trademark of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p></footer>
+<dialog class="sheet" id="sheet" aria-labelledby="sh"><button class="x" type="button" id="shut" aria-label="Close"><svg viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+ <form id="join" novalidate><h2 id="sh">Be the first to play</h2><p class="sub">We'll email you when Chapel Road launches.</p><label class="hide" for="em">Your email</label><input id="em" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" placeholder="Your email address" required aria-describedby="er fine"><p class="err" id="er" role="alert"></p><button class="go" type="submit">Notify me</button><p class="fine" id="fine">Game news and the launch date only. Unsubscribe any time. <a href="https://chapelroad.app/privacy/">Privacy policy</a></p></form>
+ <div class="yes" id="yes" tabindex="-1" hidden><h2>You're on the list</h2><p class="sub">We'll write when the doors open.</p><button class="go" type="button" id="done">Back to the page</button></div>
+</dialog>
+<footer><nav aria-label="More"><a href="https://chapelroad.app/support/">Help</a><a href="https://chapelroad.app/privacy/">Privacy policy</a><a href="https://chapelroad.app/terms/">Terms of use</a><a href="https://www.facebook.com/chapelroadgame">Facebook</a><a href="https://www.instagram.com/chapelroadgame">Instagram</a></nav><p>For players aged 13 and over.</p></footer>
 <script>
-const $=i=>document.getElementById(i),film=$('film'),first=film.querySelector('.first'),loop=film.querySelector('.loop'),still=$('still'),stop=$('stop'),game=$('game')
+const $=i=>document.getElementById(i),game=$('game')
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches||navigator.connection?.saveData,up=matchMedia('(max-aspect-ratio:1/1)')
 const kind=()=>up.matches?'phone':'computer'
-// the finished chapel as a still picture, for calm settings or when a phone will not autoplay
-const rest=()=>{film.querySelector('source').srcset='img/end-phone.webp';still.src='img/end-computer.webp';first.hidden=loop.hidden=true;stop.hidden=true}
-let held=false,seen=true
-const now=()=>film.classList.contains('round')?loop:first,run=()=>{if(!held&&seen)now().play().catch(e=>{if(e.name=='NotAllowedError')rest()})}
-const round=()=>{film.classList.add('round');run()}
-if(calm)rest();else{
- first.src=`video/opening-${kind()}.mp4`;first.onplaying=()=>{if(!loop.src){loop.src=`video/loop-${kind()}.mp4`;loop.preload='auto'}}
- first.onended=round;first.onerror=rest;run()
- up.addEventListener('change',()=>{loop.src=`video/loop-${kind()}.mp4`;first.pause();round()})
- stop.onclick=()=>{held=!held;stop.setAttribute('aria-pressed',held);stop.setAttribute('aria-label',held?'Play the video':'Pause the video');held?now().pause():run()}
- new IntersectionObserver(e=>{seen=e[0].isIntersecting;seen?run():now().pause()}).observe(film)
-}
 // the gameplay film: tall on phones, wide on computers; a tap pauses it
 let paused=false,near=false
 const reel=()=>{game.src=`video/play-${kind()}.mp4`;game.poster=`img/play-${kind()}.webp`},roll=()=>{if(near&&!paused)game.play().catch(()=>{game.controls=true})}
@@ -141,13 +113,15 @@ if(calm)game.controls=true;else{game.onclick=()=>{if(game.controls)return;paused
  new IntersectionObserver(e=>{near=e[0].isIntersecting;near?roll():game.pause()},{threshold:.2}).observe(game)}
 /* Waitlist. JOIN is the Cloudflare step that adds the email to Resend and sends the welcome email (research/launch/waitlist-worker-2026-12-17). */
 const JOIN='https://chapel-road-waitlist.waitlist-worker-2026-12-17.workers.dev',preview=/^(localhost|127\.0\.0\.1|192\.168\.\d+\.\d+)$/.test(location.hostname),f=$('join'),em=$('em'),er=$('er'),go=f.querySelector('.go')
-$('again').onclick=()=>{em.focus({preventScroll:true});scrollTo({top:0,behavior:calm?'auto':'smooth'})}
+const sheet=$('sheet'),shut=()=>sheet.close()
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{sheet.showModal();if(!f.hidden)em.focus()})
+$('shut').onclick=shut;$('done').onclick=shut;sheet.onclick=e=>{if(e.target==sheet)shut()}
 const say=m=>{er.textContent=m;em.setAttribute('aria-invalid',!!m)}
 em.oninput=()=>er.textContent&&say('')
 f.onsubmit=async ev=>{ev.preventDefault();em.value=em.value.trim()
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em.value)){say(em.value?'That email looks off. Check it and try again.':'Type your email first.');em.focus();return}
  go.disabled=true
- try{if(JOIN){const r=await fetch(JOIN,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0}else if(!preview)throw 0;f.hidden=$('again').hidden=true;$('yes').hidden=false;$('yes').focus({preventScroll:true})}
+ try{if(JOIN){const r=await fetch(JOIN,{method:'POST',body:new FormData(f)});if(!r.ok)throw 0}else if(!preview)throw 0;f.hidden=true;$('yes').hidden=false;$('yes').focus({preventScroll:true})}
  catch{say('That did not go through. Please try again in a minute.')}
  go.disabled=false}
 </script></body></html>
